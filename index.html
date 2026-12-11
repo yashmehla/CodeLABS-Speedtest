@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="https://thecodelabs.org/assets/logo-inverted.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -32,7 +32,7 @@
       flex-direction: column;
       background: var(--page);
       color: var(--text);
-      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .container {
@@ -50,6 +50,19 @@
     }
 
     .header-inner { display: flex; align-items: center; }
+    .header-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .header-page-label {
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
 
     .brand-link {
       display: inline-flex;
@@ -68,26 +81,6 @@
       object-fit: contain;
     }
 
-    .brand-wordmark {
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 29px;
-      line-height: 1;
-      letter-spacing: -1.25px;
-    }
-
-    .brand-code { color: var(--red); }
-
-    .brand-labs-svg {
-      display: block;
-      width: 78px;
-      height: 29px;
-      flex: 0 0 auto;
-      margin-left: 1px;
-      color: #f4f6fb;
-    }
 
     main {
       width: min(var(--content-width), calc(100% - 48px));
@@ -130,12 +123,13 @@
 
     .footer-main-grid {
       display: grid;
-      grid-template-columns: minmax(260px, 1.55fr) repeat(3, minmax(145px, 1fr));
-      gap: 42px;
+      grid-template-columns: minmax(280px, 1.6fr) repeat(3, minmax(140px, 1fr));
+      gap: clamp(24px, 3.2vw, 42px);
       padding-bottom: 42px;
     }
 
     .footer-brand { margin-bottom: 18px; }
+    .footer-brand .brand-logo-img { width: 42px; height: 42px; flex-basis: 42px; }
 
     .footer-description {
       max-width: 350px;
@@ -159,15 +153,17 @@
     .footer-contact a:hover { text-decoration: underline; }
 
     .footer-barcode-wrap {
-      width: min(220px, 85%);
+      width: 190px;
+      max-width: min(72vw, 190px);
       margin-top: 24px;
-      opacity: 0.82;
+      opacity: 0.9;
     }
 
     .footer-barcode-wrap img {
       display: block;
       width: 100%;
       height: auto;
+      object-fit: contain;
     }
 
     .footer-head {
@@ -229,17 +225,25 @@
       .container, main { width: calc(100% - 32px); }
       .site-header { height: 72px; flex-basis: 72px; }
       .brand-logo-img { width: 34px; height: 34px; flex-basis: 34px; }
-      .brand-wordmark { font-size: 26px; }
-      .brand-labs-svg { width: 70px; height: 26px; }
+      .header-brand-group { gap: 14px; }
+      .header-page-label { padding-left: 14px; font-size: 0.9rem; }
       main { padding: 28px 0 54px; }
       .speedtest-panel { border-radius: 14px; }
       .speedtest-panel iframe { height: 650px; }
       .footer { padding-top: 40px; }
-      .footer-main-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; padding-bottom: 30px; }
       .footer-brand-column { grid-column: 1 / -1; }
+      .footer-description { max-width: 100%; }
+      .footer-brand .brand-logo-img { width: 40px; height: 40px; flex-basis: 40px; }
+      .footer-barcode-wrap { width: 170px; max-width: 72vw; margin-top: 20px; }
+      .footer-head { margin-bottom: 13px; font-size: 0.72rem; }
+      .footer-nav-list { gap: 10px; }
+      .footer-nav-list a { font-size: 0.82rem; }
       .footer-bottom-line {
         align-items: flex-start;
         flex-direction: column;
+        gap: 8px;
+        padding-top: 16px;
       }
       .footer-bottom-meta {
         align-items: flex-start;
@@ -249,18 +253,22 @@
       }
     }
 
-    @media (max-width: 380px) {
-      .footer-main-grid { grid-template-columns: 1fr; }
+    @media (max-width: 420px) {
+      .footer-main-grid { grid-template-columns: 1fr; gap: 26px; }
       .footer-brand-column { grid-column: auto; }
+      .footer-bottom-line { font-size: 0.72rem; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a aria-label="CodeLABS Home" class="brand-link" href="https://thecodelabs.org/">
-        <img src="https://thecodelabs.org/assets/logo.png" alt="CodeLABS" width="36" height="36" decoding="async" class="brand-logo-img">
-      </a>
+      <div class="header-brand-group">
+        <a aria-label="CodeLABS Home" class="brand-link" href="https://thecodelabs.org/">
+          <img src="https://thecodelabs.org/assets/logo.png" alt="CodeLABS" width="36" height="36" decoding="async" class="brand-logo-img">
+        </a>
+        <span class="header-page-label">Internet Speed Test</span>
+      </div>
     </div>
   </header>
 
@@ -275,7 +283,7 @@
       <div class="footer-main-grid">
         <div class="footer-brand-column">
           <a class="brand-link footer-brand" href="https://thecodelabs.org/" aria-label="CodeLABS Home">
-            <img src="https://thecodelabs.org/assets/logo.png" alt="CodeLABS Logo" width="30" height="30" loading="lazy" decoding="async" class="brand-logo-img">
+            <img src="https://thecodelabs.org/assets/logo.png" alt="CodeLABS Logo" width="42" height="42" loading="lazy" decoding="async" class="brand-logo-img">
           </a>
           <p class="footer-description">Official Technical &amp; Computing Club of <strong>Seth Jai Parkash Mukand Lal Institute of Engineering and Technology (JMIT)</strong>, Radaur, Haryana.</p>
           <p class="footer-contact">Contact us at <a href="mailto:codelabs@jmit.ac.in">codelabs@jmit.ac.in</a></p>
