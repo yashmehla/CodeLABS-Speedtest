@@ -1,35 +1,51 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
 import LabsLogoSvg from './LabsLogoSvg';
-import { getMainSiteUrl } from '../utils/navigation';
+import { getMainSiteUrl, getApplyUrl } from '../utils/navigation';
 
-const GITHUB_ORG = "https://github.com/thecodelabsorg";
+const GITHUB_ORG = 'https://github.com/thecodelabsorg';
 
 export default function Footer() {
   const mainSiteUrl = getMainSiteUrl();
+  const applyUrl = getApplyUrl();
 
   return (
     <footer className="footer" aria-label="Site Footer">
       <div className="container">
         <div className="footer-main-grid">
           <div>
-            <div className="brand-link" style={{ marginBottom: '1rem' }}>
-              <img 
-                src="/assets/logo.png" 
-                alt="CodeLABS Logo" 
-                className="brand-logo-img" 
+            <a
+              href={mainSiteUrl}
+              className="brand-link"
+              style={{ marginBottom: '1rem' }}
+              aria-label="CodeLABS Home"
+            >
+              <img
+                src="/assets/logo.png"
+                alt="CodeLABS Logo"
+                className="brand-logo-img"
               />
               <span className="brand-wordmark">
                 <span className="brand-code">Code</span>
                 <LabsLogoSvg />
               </span>
-            </div>
+            </a>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', lineHeight: 1.6, maxWidth: '340px', marginBottom: '0.5rem' }}>
               Official Technical &amp; Computing Club of <strong>Seth Jai Parkash Mukand Lal Institute of Engineering and Technology (JMIT)</strong>, Radaur, Haryana.
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
               Contact us at <a href="mailto:codelabs@jmit.ac.in" style={{ color: 'var(--accent-red-bright)', textDecoration: 'none' }}>codelabs@jmit.ac.in</a>
             </p>
+            <div style={{ width: '190px', maxWidth: '72vw', marginTop: '1.35rem', opacity: 0.9 }} title="CodeLABS">
+              <img
+                src="/assets/logo-barcode.png"
+                alt="CodeLABS Barcode Logo"
+                width={1024}
+                height={351}
+                loading="lazy"
+                decoding="async"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </div>
           </div>
 
           <div>
@@ -41,7 +57,7 @@ export default function Footer() {
               <li><a href={`${mainSiteUrl}/events`}>Events Pipeline</a></li>
               <li><a href={`${mainSiteUrl}/news`}>Official Newsroom</a></li>
               <li><a href={`${mainSiteUrl}/verify`}>Verify Credentials</a></li>
-              <li><NavLink to="/">Candidate Intake</NavLink></li>
+              <li><a href={applyUrl} target="_blank" rel="noopener noreferrer">Candidate Intake</a></li>
             </ul>
           </div>
 
@@ -66,7 +82,7 @@ export default function Footer() {
 
         <div className="footer-bottom-line">
           <div>&copy; 2026 CodeLABS JMIT Radaur. All rights reserved.</div>
-          <div>Student Computing &amp; Engineering Community • JMIT Radaur</div>
+          <div>Student Computing &amp; Engineering Community &bull; JMIT Radaur</div>
         </div>
       </div>
     </footer>
