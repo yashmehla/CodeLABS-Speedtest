@@ -322,11 +322,12 @@ body {
 
 .brand-wordmark {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: nowrap;
   white-space: nowrap;
-  gap: 2px;
+  gap: 1px;
   line-height: 1;
+  transform: translateY(1.5px);
   overflow: visible;
 }
 
@@ -350,18 +351,13 @@ body {
 
 .brand-labs-svg {
   display: inline-block;
-  height: 0.9rem;
+  height: 0.98rem;
   width: auto;
   color: #faf9f5;
   flex-shrink: 0;
-  margin-left: 2px;
-  transform: translateY(-0.5px);
+  align-self: baseline;
+  margin-left: 2.5px;
   overflow: visible;
-}
-
-.footer .brand-labs-svg {
-  height: 0.9rem;
-  transform: translateY(-0.5px);
 }
 
 .navbar-wrapper .nav-item-link,
@@ -376,12 +372,11 @@ body {
 }
 
 .navbar-wrapper .brand-code {
-  font-size: 1.56rem;
+  font-size: 1.62rem;
 }
 
 .navbar-wrapper .brand-labs-svg {
-  height: 1.04rem;
-  transform: translateY(-0.5px);
+  height: 1.18rem;
 }
 }
 
