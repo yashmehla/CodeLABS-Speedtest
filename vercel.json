@@ -1,9 +1,9 @@
 {
-  "redirects": [
+  "cleanUrls": true,
+  "rewrites": [
     {
-      "source": "/:path+",
-      "destination": "https://thecodelabs.org/",
-      "permanent": true
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
