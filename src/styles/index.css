@@ -384,6 +384,8 @@ body {
 .nav-links-wrap {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   gap: 0.25rem;
 }
 
@@ -413,8 +415,16 @@ body {
 .nav-cta-group {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   gap: 0.65rem;
   margin-left: 0.75rem;
+}
+
+.nav-cta-group .btn-sm {
+  height: 34px;
+  padding: 0 0.95rem;
+  line-height: 1;
 }
 
 /* Mobile Toggle */
@@ -463,7 +473,7 @@ body {
   display: none;
 }
 
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .nav-links-wrap {
     display: none;
   }
